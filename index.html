@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NRITTYA VIHAR ACADEMY OF DANCE</title>
+  <meta name="description" content="NRITTYA VIHAR - Classical Indian dance academy. Founded by Smt. Swathi Sridharan.">
+  <!--
+    Single-file website (index.html)
+    Features included:
+      - Maroon / Gold / Beige color theme
+      - Animations (CSS fade/slide + subtle hover)
+      - Google Forms embed placeholder for online registration
+      - Built-in contact form fallback (alerts) and mailto fallback
+      - Lightbox gallery (vanilla JS)
+      - SVG logo included inline
+      - Extra sections: Events, Achievements, Guru Parampara
+      - Instructions in comments to replace images, embed Google Form link, and connect to backend
+      - Downloadable ZIP bundle included separately
+  -->
+  <style>
+    :root{--maroon:#800000;--gold:#CDA434;--beige:#F5EFE6;--text:#222;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;background:linear-gradient(180deg,var(--beige),#fff);color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    header{background:linear-gradient(90deg,rgba(0,0,0,0.02),transparent);border-bottom:3px solid rgba(128,0,0,0.06);position:sticky;top:0;z-index:40}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-wrap{width:78px;height:78px;border-radius:12px;background:linear-gradient(180deg,var(--maroon),#5f0000);display:flex;align-items:center;justify-content:center;color:var(--beige);font-weight:800;font-size:18px;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+    h1{margin:0;font-size:18px;color:var(--maroon);letter-spacing:1px}
+    nav a{margin-left:14px;text-decoration:none;color:var(--text);font-weight:600}
+    nav a.cta{background:var(--maroon);color:#fff;padding:8px 12px;border-radius:8px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:center;padding:36px 0}
+    .hero h2{font-size:34px;margin:0;color:var(--maroon)}
+    .lead{color:var(--muted);line-height:1.6}
+    .btn{display:inline-block;padding:12px 16px;border-radius:10px;background:var(--maroon);color:#fff;text-decoration:none;font-weight:700}
+    .btn.secondary{background:var(--gold);color:var(--maroon)}
+
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(10,10,10,0.05)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px;cursor:pointer;transform:translateY(0);transition:transform .22s ease,box-shadow .22s ease}
+    .gallery img:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.08)}
+
+    section{padding:28px 0}
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:22px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+
+    footer{background:#fff;border-top:1px solid #eee;padding:18px;margin-top:20px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal.show{display:flex}
+    .modal .modal-content{width:100%;max-width:560px;background:#fff;padding:18px;border-radius:12px}
+
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;padding:18px}
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:8px}
+
+    /* animations */
+    .fade-up{opacity:0;transform:translateY(14px);animation:fadeUp .7s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    .pulse{animation:pulse 3s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}} 
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <div class="brand">
+        <!-- Inline SVG logo -->
+        <div class="logo-wrap" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="100" height="100" rx="12" fill="#800000" />
+            <text x="50" y="58" font-family="Georgia, serif" font-size="42" fill="#F5EFE6" text-anchor="middle">NV</text>
+          </svg>
+        </div>
+        <div>
+          <h1>NRITTYA VIHAR ACADEMY OF DANCE</h1>
+          <div style="font-size:13px;color:var(--muted)">Founder & Director: Smt. Swathi Sridharan</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#classes">Classes</a>
+        <a href="#events">Events</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="fade-up">
+        <h2>Learn. Perform. Shine on stage.</h2>
+        <p class="lead">Nrittya Vihar nurtures students of all ages with classical training in Bharatanatyam & Kuchipudi, performance opportunities, and a supportive stage culture.</p>
+        <div style="margin-top:14px">
+          <a class="btn" href="#classes">Explore Classes</a>
+          <a class="btn secondary" href="#gallery" style="margin-left:10px">View Gallery</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <div style="background:linear-gradient(180deg,var(--gold),#b38b2f);padding:10px 12px;border-radius:8px;color:var(--maroon);font-weight:700">Trial Class Available</div>
+          <div style="color:var(--muted)">Contact: +91 9952027761</div>
+        </div>
+      </div>
+
+      <aside class="card pulse">
+        <h3 style="margin-top:0;color:var(--maroon)">Quick Registration</h3>
+        <p style="margin:6px 0;color:var(--muted)">Register online or use the form below — we'll contact you to confirm slots and fees.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="btn" href="#register">Register</a>
+          <a class="btn secondary" href="#contact">Contact</a>
+        </div>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)"><strong>Address</strong><br>Nrittya Vihar Academy of Dance<br>13th, Hosa Road, GK Layout, CK Nagar, Sai Sree Layout Cross, Bengaluru – 560100</div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="fade-up">
+      <h3 style="color:var(--maroon)">About NRITTYA VIHAR</h3>
+      <div class="two-col">
+        <div>
+          <p><strong>Founder & Director:</strong> Smt. Swathi Sridharan</p>
+          <p>Nrittya Vihar Academy of Dance focuses on authentic classical training, expressive abhinaya, rhythm, and strong technique. We prepare students for recitals, arangetrams and stage performances.</p>
+          <p><strong>Our Mission:</strong> Preserve and teach classical dance with compassion and discipline while creating confident performers.</p>
+        </div>
+        <aside class="card">
+          <h4 style="margin:0 0 8px 0">Guru Parampara</h4>
+          <p style="margin:0;color:var(--muted)">Smt. Swathi Sridharan trained under notable gurus and has 15+ years of teaching & performance experience. Personalized mentorship for each student.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section id="classes" class="fade-up">
+      <h3 style="color:var(--maroon)">Classes & Courses</h3>
+      <div class="grid" style="margin-top:8px">
+        <div class="card"><h4>Bharatanatyam</h4><p style="color:var(--muted)">Beginner to Advanced • Technique, adavus, abhinaya, repertoire.</p></div>
+        <div class="card"><h4>Kuchipudi</h4><p style="color:var(--muted)">Graceful movements, narrative pieces, tarangam practice.</p></div>
+        <div class="card"><h4>Folk & Fusion</h4><p style="color:var(--muted)">Workshops and youth choreography.</p></div>
+        <div class="card"><h4>Private Coaching</h4><p style="color:var(--muted)">One-on-one classes for exams and performances.</p></div>
+      </div>
+
+      <div style="margin-top:16px" class="card">
+        <h4 style="margin:0 0 8px 0">Sample Weekly Schedule</h4>
+        <table>
+          <thead><tr><th>Day</th><th>Time</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>4:30–6:00 PM</td><td>Beginner Bharatanatyam</td></tr>
+            <tr><td>Tue</td><td>5:00–6:30 PM</td><td>Kuchipudi</td></tr>
+            <tr><td>Wed</td><td>4:30–6:00 PM</td><td>Intermediate Bharatanatyam</td></tr>
+            <tr><td>Sat</td><td>10:00–1:00 PM</td><td>Workshops / Rehearsals</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="fade-up">
+      <h3 style="color:var(--maroon)">Events & Arangetrams</h3>
+      <div class="grid">
+        <div class="card"><strong>Annual Recital</strong><p style="color:var(--muted)">A showcase of student performances — usually in December.</p></div>
+        <div class="card"><strong>Arangetram Preparations</strong><p style="color:var(--muted)">Structured mentorship and rehearsal schedule for arangetrams.</p></div>
+        <div class="card"><strong>Workshops</strong><p style="color:var(--muted)">Guest workshops from visiting gurus and musicians.</p></div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="fade-up">
+      <h3 style="color:var(--maroon)">Achievements</h3>
+      <div class="card">
+        <ul style="margin:8px 0;padding-left:18px;color:var(--muted)">
+          <li>Students trained for arangetrams and professional performances.</li>
+          <li>Multiple festival participations and awards in regional competitions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Gallery + Lightbox -->
+    <section id="gallery" class="fade-up">
+      <h3 style="color:var(--maroon)">Gallery</h3>
+      <p style="color:var(--muted)">Click images to view larger. Replace these placeholders with your academy photos by editing the <code>&lt;img&gt;</code> src attributes.</p>
+      <div class="gallery" id="gallery-grid">
+        <img data-full="https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=1200&q=80" src="https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=800&q=60" alt="dance1">
+        <img data-full="https://images.unsplash.com/photo-1520975698518-25a8b6c2f7b9?auto=format&fit=crop&w=1200&q=80" src="https://images.unsplash.com/photo-1520975698518-25a8b6c2f7b9?auto=format&fit=crop&w=800&q=60" alt="dance2">
+        <img data-full="https://images.unsplash.com/photo-1520975923718-2f0c0984a4e7?auto=format&fit=crop&w=1200&q=80" src="https://images.unsplash.com/photo-1520975923718-2f0c0984a4e7?auto=format&fit=crop&w=800&q=60" alt="dance3">
+        <img data-full="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=60" alt="dance4">
+      </div>
+    </section>
+
+    <!-- Registration (Google Form embed placeholder) -->
+    <section id="register" class="fade-up">
+      <h3 style="color:var(--maroon)">Register / Book Trial</h3>
+      <div class="two-col">
+        <div class="card">
+          <p style="color:var(--muted)">Use the online registration form below. If you already have a Google Form, replace the placeholder iframe HTML (search for <code>GOOGLE_FORM_IFRAME</code> comment in this file) with your form's iframe code. Alternatively, use the fallback form on the right.</p>
+
+          <!-- Google Form iframe placeholder: Replace the iframe below with your Google Form iframe code -->
+          <!-- GOOGLE_FORM_IFRAME -->
+          <div style="background:#faf3dd;padding:12px;border-radius:8px;border:1px dashed rgba(0,0,0,0.06)"> 
+            <p style="margin:0;color:var(--muted)">No Google Form embedded yet. To embed:
+            <ol>
+              <li>Create a Google Form → Send → &lt;&gt; (embed) → copy iframe</li>
+              <li>Paste the entire &lt;iframe&gt;...&lt;/iframe&gt; markup here, replacing this block.</li>
+            </ol></p>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin-top:0">Quick Form (Fallback)</h4>
+          <form onsubmit="submitReg(event)">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Name</label>
+            <input id="rname" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Age</label>
+            <input id="rage" type="number" min="3" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Parent Contact</label>
+            <input id="rphone" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Class Preference</label>
+            <select id="rclass" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+              <option>Bharatanatyam</option>
+              <option>Kuchipudi</option>
+              <option>Private Coaching</option>
+              <option>Trial Class</option>
+            </select>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn" type="submit">Submit</button>
+              <a class="btn secondary" href="mailto:nrittyaviharofficial@gmail.com?subject=Registration%20Request">Email Us</a>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:10px">Note: For automated responses and easy records, embed a Google Form or connect to Formspree/Netlify forms.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-up">
+      <h3 style="color:var(--maroon)">Contact & Visit</h3>
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <p style="margin:0"><strong>Address:</strong><br>Nrittya Vihar Academy of Dance<br>13th, Hosa Road, GK Layout, CK Nagar,<br>Sai Sree Layout Cross, Bengaluru, Karnataka – 560100</p>
+            <p style="margin:6px 0 0 0"><strong>Phone:</strong> +91 9952027761</p>
+            <p style="margin:6px 0 0 0"><strong>Email:</strong> nrittyaviharofficial@gmail.com</p>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h4 style="margin:0 0 8px 0">Find Us</h4>
+            <!-- Replace the static image below with an embed iframe from Google Maps if you want an interactive map -->
+            <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=800&q=60" style="width:100%;height:200px;object-fit:cover;border-radius:8px">
+            <div style="font-size:13px;color:var(--muted);margin-top:8px">Nearest landmark: Pazhamudir Cholai</div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin-top:0">Send a Message</h4>
+          <form onsubmit="submitContact(event)">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Name</label>
+            <input id="cname" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Phone / WhatsApp</label>
+            <input id="cphone" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Message</label>
+            <textarea id="cmsg" rows="4" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd"></textarea>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn" type="submit">Send Message</button>
+              <a class="btn secondary" href="tel:+919952027761">Call Us</a>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><strong>NRITTYA VIHAR ACADEMY OF DANCE</strong><div style="font-size:13px;color:var(--muted)">© <span id="year"></span></div></div>
+      <div style="font-size:13px;color:var(--muted)">Follow us: Instagram • Facebook • YouTube</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt=""></div>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Gallery lightbox
+    document.querySelectorAll('#gallery-grid img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        const src = img.getAttribute('data-full') || img.src;
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightbox-img').src = src;
+        lb.classList.add('show');
+      })
+    })
+    function closeLightbox(){document.getElementById('lightbox').classList.remove('show');document.getElementById('lightbox-img').src=''}
+
+    // Form handlers (temporary client-side - replace with backend or Google Form)
+    function submitReg(e){
+      e.preventDefault();
+      const data = {name:document.getElementById('rname').value, age:document.getElementById('rage').value, phone:document.getElementById('rphone').value, pref:document.getElementById('rclass').value};
+      alert('Thanks '+data.name+' — registration received! We will contact ' + data.phone + ' soon.');
+      e.target.reset();
+    }
+    function submitContact(e){
+      e.preventDefault();
+      const data = {name:document.getElementById('cname').value, phone:document.getElementById('cphone').value, msg:document.getElementById('cmsg').value};
+      alert('Thanks '+data.name+' — message received! We will contact ' + data.phone + ' soon.');
+      e.target.reset();
+    }
+
+    // Small scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(ev){ev.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+
+    // Accessibility: close lightbox with Esc
+    document.addEventListener('keydown', (e)=>{if(e.key==='Escape') closeLightbox()});
+  </script>
+</body>
+</html>
